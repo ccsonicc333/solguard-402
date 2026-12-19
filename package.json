@@ -1,0 +1,30 @@
+{
+  "name": "solguard-402",
+  "version": "1.0.0",
+  "description": "Zero-dependency EVM/Solidity Pre-Sign Contract Security & Static Audit Engine with native x402 v2 Base USDC micropayments and MCP Server (STDIO + HTTP).",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "solguard-mcp": "src/mcp-stdio.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "mcp": "node src/mcp-stdio.mjs",
+    "test": "node --test test/e2e.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "x402",
+    "usdc",
+    "base",
+    "solidity",
+    "evm",
+    "security",
+    "smart-contract-audit",
+    "mcp",
+    "ai-agents"
+  ],
+  "license": "MIT"
+}

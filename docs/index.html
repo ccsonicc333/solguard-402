@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SolGuard 402 — Pre-Sign EVM &amp; Solidity Security API (x402 Base USDC + MCP)</title>
+  <meta name="description" content="Zero-API-key EVM bytecode disassembly, proxy implementation resolver, GoPlus honeypot guard, and ReDoS-safe Solidity static auditor with x402 v2 Base USDC pay-per-call and MCP." />
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --code: #060a12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #13223b 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 48px 20px 80px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.02em; }
+    .lead { font-size: 19px; color: var(--muted); max-width: 780px; margin: 0 0 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none;
+      font-size: 15px; cursor: pointer; border: 1px solid transparent; transition: 0.15s;
+    }
+    .btn-primary { background: #0284c7; color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-green { background: var(--green); color: #052e16; }
+    .btn-green:hover { background: #059669; color: #fff; }
+    .btn-ghost { background: var(--card); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin: 24px 0 44px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .price { font-size: 28px; font-weight: 800; color: var(--accent); margin: 8px 0; }
+    .price small { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 14px; }
+    pre {
+      background: var(--code); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; overflow-x: auto; font-size: 13px; color: #cbd5e1;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .wallet-box {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    .addr { font-family: monospace; font-size: 14px; word-break: break-all; color: #6ee7b7; }
+    h2 { font-size: 26px; margin: 44px 0 12px; }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin: 6px 0; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">x402 v2 (Base USDC) · EVM Bytecode + Solidity Audit · MCP Server · 0 Dependencies</span>
+    <h1>SolGuard 402</h1>
+    <p class="lead">
+      Give autonomous trading agents and wallets an instant pre-sign safety check: <strong>real EVM bytecode disassembly</strong>, proxy implementation resolution, Sourcify v2 verification, GoPlus honeypot detection, and a <strong>ReDoS-hardened 16-rule Solidity static auditor</strong> — zero API keys, zero subscriptions.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://render.com/deploy?repo=https://github.com/ccsonicc333/solguard-402" target="_blank" rel="noopener">Deploy Live on Render (Free)</a>
+      <a class="btn btn-green" href="https://github.com/ccsonicc333/solguard-402/releases/latest" target="_blank" rel="noopener">Download Security Kit ZIP</a>
+      <a class="btn btn-ghost" href="https://github.com/ccsonicc333/solguard-402" target="_blank" rel="noopener">View Source on GitHub</a>
+    </div>
+
+    <h2>Pay-Per-Call x402 v2 Endpoints (Base Mainnet USDC)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3><code>/v1/contract-risk</code></h3>
+        <div class="price">$0.05 <small>USDC / call</small></div>
+        <p class="muted">6-chain live RPC bytecode disassembly, EIP-1967 / ZeppelinOS / EIP-1167 proxy resolution, 35+ privileged selectors, Sourcify v2 verification &amp; 0–100 risk score.</p>
+      </div>
+      <div class="card">
+        <h3><code>/v1/token-guard</code></h3>
+        <div class="price">$0.05 <small>USDC / call</small></div>
+        <p class="muted">Pre-trade token check combining live on-chain bytecode &amp; proxy inspection with GoPlus honeypot, buy/sell tax, hidden-owner, and holder count signals.</p>
+      </div>
+      <div class="card">
+        <h3><code>/v1/solidity-audit</code></h3>
+        <div class="price">$0.08 <small>USDC / call</small></div>
+        <p class="muted">POST-only deterministic 16-rule Solidity static security auditor (CEI reentrancy, unprotected mint/init, ERC-4626 inflation, spot AMM oracle, tx.origin). 200KB worst-case &lt;15ms.</p>
+      </div>
+    </div>
+
+    <h2>Live On-Chain Proof (Base Mainnet USDC)</h2>
+    <pre><code>{
+  "chain": "base",
+  "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "proxy": {
+    "isProxy": true,
+    "implementation": "0x2ce6311ddae708829bc0784c967b7d77d19fd779"
+  },
+  "verification": {
+    "sourcify": { "verified": true, "matchType": "exact_match" },
+    "implementationSourcify": { "verified": true, "matchType": "exact_match" }
+  },
+  "goplus": { "isHoneypot": false, "buyTax": 0, "sellTax": 0, "holderCount": 13047421 }
+}</code></pre>
+
+    <h2>Self-Host &amp; Commercial Security Kits</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Starter Security Kit</h3>
+        <div class="price">$39 <small>USDC or USD</small></div>
+        <ul>
+          <li>Zero-dependency Node 22 EVM + Solidity security engine</li>
+          <li>Hardened x402 v2 middleware (strict 64-hex EVM tx settlement)</li>
+          <li>Local STDIO MCP + HTTP MCP + 11/11 E2E &amp; ReDoS tests</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Trading-Desk / Agency Pack</h3>
+        <div class="price">$99 <small>USDC or USD</small></div>
+        <ul>
+          <li>Everything in Starter Kit + commercial white-label license</li>
+          <li>Custom rule-pack extension guide &amp; Render/Docker production blueprint</li>
+          <li>Multi-chain pre-sign guardrail integration playbook for AI trading bots</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wallet-box">
+      <div>
+        <div style="font-weight:700; margin-bottom:4px;">Direct Base Mainnet USDC Settlement Address (PayAI x402 / Commercial License)</div>
+        <div class="addr">0x62bADf599C2ff65dEB55165178d716AF42b807B1</div>
+      </div>
+      <button class="btn btn-ghost" onclick="navigator.clipboard.writeText('0x62bADf599C2ff65dEB55165178d716AF42b807B1'); this.textContent='Copied!';">Copy Address</button>
+    </div>
+
+    <footer>
+      <span>SolGuard 402 · Zero-dependency Node 22 · Strict x402 v2 (`eip155:8453`)</span>
+      <span><a href="https://github.com/ccsonicc333/solguard-402" style="color:#7dd3fc;">GitHub Repository</a> · <a href="./llms.txt" style="color:#7dd3fc;">llms.txt</a></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# SolGuard 402
+
+> Zero-dependency Node 22 EVM & Solidity Pre-Sign Security Oracle with native x402 v2 (Base Mainnet USDC) micropayments and dual MCP Server (STDIO + HTTP JSON-RPC 2.0).
+
+## Links
+
+- Website: https://ccsonicc333.github.io/solguard-402/
+- GitHub Repository: https://github.com/ccsonicc333/solguard-402
+- Latest Release Kit: https://github.com/ccsonicc333/solguard-402/releases/latest
+- One-Click Render Deploy: https://render.com/deploy?repo=https://github.com/ccsonicc333/solguard-402
+- Glama MCP Servers Directory: https://glama.ai/mcp/servers
+- Glama MCP Inspector: https://glama.ai/mcp/inspector
+
+## Tools & x402 Endpoints
+
+- `contract_risk` (`/v1/contract-risk`, $0.05 USDC): 6-chain EVM bytecode disassembly, EIP-1967/ZeppelinOS/EIP-1167 proxy implementation resolution, 35+ privileged selectors, Sourcify v2 source verification, and ERC-20/owner check.
+- `token_guard` (`/v1/token-guard`, $0.05 USDC): Pre-trade token safety combining on-chain bytecode/proxy analysis with live GoPlus honeypot, buy/sell tax, and hidden-owner checks.
+- `solidity_audit` (`/v1/solidity-audit`, POST only, $0.08 USDC): 16-rule ReDoS-hardened deterministic Solidity static security auditor (CEI reentrancy, unprotected mint/initialize, ERC-4626 inflation, spot AMM oracle, tx.origin, delegatecall, selfdestruct).
+
+## Payment Details
+
+- Protocol: x402 v2 (`eip155:8453`, Base Mainnet USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`)
+- Facilitator: https://facilitator.payai.network
+- Direct Base Mainnet USDC Address: `0x62bADf599C2ff65dEB55165178d716AF42b807B1`
