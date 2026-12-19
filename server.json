@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ccsonicc333/solguard-402",
+  "title": "SolGuard 402",
+  "description": "Zero-dep EVM & Solidity security MCP: 6-chain bytecode/proxy audit, GoPlus & static scanner",
+  "repository": {
+    "url": "https://github.com/ccsonicc333/solguard-402",
+    "source": "github"
+  },
+  "websiteUrl": "https://ccsonicc333.github.io/solguard-402/",
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/ccsonicc333/solguard-402-mcp:1.0.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

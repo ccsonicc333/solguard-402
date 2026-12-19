@@ -1,0 +1,8 @@
+FROM node:22-alpine
+LABEL org.opencontainers.image.source="https://github.com/ccsonicc333/solguard-402"
+LABEL org.opencontainers.image.description="Zero-dep EVM & Solidity security MCP: 6-chain bytecode/proxy audit, GoPlus & static scanner"
+LABEL io.modelcontextprotocol.server.name="io.github.ccsonicc333/solguard-402"
+WORKDIR /app
+COPY package.json ./
+COPY src ./src
+CMD ["node", "src/mcp-stdio.mjs"]
