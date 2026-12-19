@@ -1,6 +1,7 @@
 # SolGuard 402
 
 [![CI](https://github.com/ccsonicc333/solguard-402/actions/workflows/ci.yml/badge.svg)](https://github.com/ccsonicc333/solguard-402/actions/workflows/ci.yml)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.ccsonicc333%2Fsolguard--402-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ccsonicc333/solguard-402)
 [![Node 22+](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](https://nodejs.org)
 [![x402 v2](https://img.shields.io/badge/x402-v2%20Base%20USDC-0052FF)](https://facilitator.payai.network)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success)](./package.json)
@@ -80,6 +81,21 @@ npm start
 ```
 
 ### Use Locally as an MCP Server (Claude Desktop / Cursor)
+
+**Option A — Official MCP Registry / Docker (zero clone needed):**
+
+```json
+{
+  "mcpServers": {
+    "solguard-402": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/ccsonicc333/solguard-402-mcp:1.0.1"]
+    }
+  }
+}
+```
+
+**Option B — Local Node 22 STDIO (zero dependencies):**
 
 ```json
 {
