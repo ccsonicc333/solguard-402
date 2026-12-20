@@ -7,7 +7,7 @@ import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-import { createServer, ROUTES } from "../src/server.mjs";
+import { createRequestHandler, createServer, resolveRuntimeConfig, ROUTES } from "../src/server.mjs";
 import { analyzeEvmBytecode, auditSoliditySource } from "../src/analyzer.mjs";
 import { isPrivateIP } from "../src/net.mjs";
 
@@ -420,4 +420,111 @@ test("11. Regression: 200KB adversarial ReDoS payloads + amplification cap + POS
   assert.equal(data.findingsTruncated, true);
   assert.ok(data.findingsCount >= 2000);
   assert.ok(data.summaryBySeverity.HIGH >= 2000);
+});
+
+test("12. PayAPI Market Canary Spec: unpaid POST/GET 402 fields, /v1/sample, 0.0.0.0/PORT=7860 & Vercel handler", async () => {
+  // 1. All 3 paid routes pass PayAPI Canary spec on unpaid POST (example body) and GET-enabled routes on unpaid GET (example query)
+  for (const [routePath, route] of Object.entries(ROUTES)) {
+    const postRes = await fetch(`${baseUrl}${routePath}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Forwarded-Proto": "https",
+        "X-Forwarded-Host": "solguard-402.example.com",
+      },
+      body: JSON.stringify(route.inputExample),
+    });
+    assert.equal(postRes.status, 402, `POST ${routePath} must return 402`);
+    const postHeader = postRes.headers.get("payment-required");
+    assert.ok(postHeader, `POST ${routePath} must include PAYMENT-REQUIRED header`);
+    const postBody = await postRes.json();
+    const postDecoded = JSON.parse(Buffer.from(postHeader, "base64").toString("utf8"));
+    assert.deepEqual(postBody, postDecoded);
+    assert.equal(postBody.x402Version, 2);
+    assert.equal(postBody.resource.url, `https://solguard-402.example.com${routePath}`);
+    const acc = postBody.accepts[0];
+    assert.equal(acc.scheme, "exact");
+    assert.equal(acc.network, "eip155:8453");
+    assert.equal(acc.asset, BASE_USDC);
+    assert.equal(acc.payTo, TEAM_PAY_TO);
+    assert.equal(acc.amount, route.amountAtomic);
+    assert.equal(acc.extra.name, "USD Coin");
+    assert.equal(acc.extra.version, "2");
+
+    if ((route.methods || ["GET", "POST"]).includes("GET")) {
+      assert.ok(Number(acc.amount) <= 50000, `${routePath} must fit PayAPI $0.05 canary cap`);
+      const qs = new URLSearchParams(
+        Object.entries(route.inputExample).map(([k, v]) => [k, String(v)])
+      ).toString();
+      const getRes = await fetch(`${baseUrl}${routePath}?${qs}`, {
+        headers: {
+          "X-Forwarded-Proto": "https",
+          "X-Forwarded-Host": "solguard-402.example.com",
+        },
+      });
+      assert.equal(getRes.status, 402, `GET ${routePath}?${qs} must return 402`);
+      const getHeader = getRes.headers.get("payment-required");
+      assert.ok(getHeader);
+      const getBody = await getRes.json();
+      assert.equal(getBody.resource.url, `https://solguard-402.example.com${routePath}?${qs}`);
+      assert.equal(getBody.accepts[0].payTo, TEAM_PAY_TO);
+      assert.equal(getBody.accepts[0].amount, route.amountAtomic);
+    }
+  }
+
+  // 2. Unpaid /v1/sample and per-route /v1/sample/<slug> return HTTP 200 static examples
+  const allSampleRes = await fetch(`${baseUrl}/v1/sample`);
+  assert.equal(allSampleRes.status, 200);
+  const allSample = await allSampleRes.json();
+  assert.equal(allSample.sample, true);
+  assert.ok(allSample.samples["/v1/contract-risk"]);
+  assert.ok(allSample.samples["/v1/token-guard"]);
+
+  const crSampleRes = await fetch(`${baseUrl}/v1/sample/contract-risk`);
+  assert.equal(crSampleRes.status, 200);
+  const crSample = await crSampleRes.json();
+  assert.equal(crSample.sample, true);
+  assert.equal(crSample.route, "/v1/contract-risk");
+  assert.equal(crSample.address, BASE_USDC);
+
+  const samplePostRes = await fetch(`${baseUrl}/v1/sample`, { method: "POST" });
+  assert.equal(samplePostRes.status, 405);
+
+  // 3. Config defaults safely to 0.0.0.0, supports PORT=7860, and leaves previewToken empty when unset
+  const hfCfg = resolveRuntimeConfig({ port: 7860, payTo: TEAM_PAY_TO, previewToken: "" });
+  assert.equal(hfCfg.host, "0.0.0.0");
+  assert.equal(hfCfg.port, 7860);
+  assert.equal(hfCfg.previewToken, "");
+  assert.equal(hfCfg.configError, null);
+
+  // 4. Vercel serverless handler (pre-parsed req.body) works cleanly without stream consumption
+  const vercelHandler = createRequestHandler({ payTo: TEAM_PAY_TO });
+  let statusCode = 0;
+  let respHeaders = {};
+  let respBody = "";
+  await vercelHandler(
+    {
+      method: "POST",
+      url: "/v1/contract-risk",
+      headers: { host: "solguard.vercel.app", "x-forwarded-proto": "https" },
+      body: { chain: "base", address: BASE_USDC },
+    },
+    {
+      writeHead(code, hdrs) {
+        statusCode = code;
+        respHeaders = hdrs;
+      },
+      end(chunk) {
+        respBody = chunk || "";
+      },
+    }
+  );
+  assert.equal(statusCode, 402);
+  assert.ok(respHeaders["PAYMENT-REQUIRED"]);
+  const vercelJson = JSON.parse(respBody);
+  assert.equal(vercelJson.resource.url, "https://solguard.vercel.app/v1/contract-risk");
+  assert.equal(vercelJson.accepts[0].payTo, TEAM_PAY_TO);
+
+  const apiMod = await import("../api/index.mjs");
+  assert.equal(typeof apiMod.default, "function");
 });
