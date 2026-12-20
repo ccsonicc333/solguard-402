@@ -1,5 +1,7 @@
 # SolGuard 402
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ccsonicc333-solguard-402-3d5f9b9f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ccsonicc333-solguard-402-3d5f9b9f)
+
 [![CI](https://github.com/ccsonicc333/solguard-402/actions/workflows/ci.yml/badge.svg)](https://github.com/ccsonicc333/solguard-402/actions/workflows/ci.yml)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.ccsonicc333%2Fsolguard--402-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ccsonicc333/solguard-402)
 [![Node 22+](https://img.shields.io/badge/node-%3E%3D22-brightgreen)](https://nodejs.org)
